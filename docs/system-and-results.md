@@ -645,7 +645,7 @@ and loss.
 | `scripts/cost_comparison.py` | Cost ablation (Section 8.4) |
 | `scripts/plot_loss_comparison.py` | All benchmark figures |
 | `scripts/train.py`, `evaluate.py`, `predict.py` | Train only / evaluate a saved model / forecast the next N days |
-| `webapp.py` | Streamlit live demo (`streamlit run webapp.py`); PSEi is selected by default |
+| `webapp.py` | Streamlit app (`streamlit run webapp.py`): an investment simulator that replays the saved test results for any initial amount, plus the live training demo; PSEi is selected by default |
 | `models/gru_model.py` | The GRU network (Section 5) |
 | `training/train.py` | Training loop and per-epoch metrics (Section 7) |
 | `utils/preprocessing.py` | Data download and caching, returns, features, windows, splits (Sections 2-4) |

@@ -161,7 +161,9 @@ window is always identical. Every entry point defaults to `PSE:PSEI`.
 .venv/Scripts/python.exe scripts/evaluate.py --model results/profit_aware/PSE-PSEI_profit_aware_2018-01-01_<END>.pt --trade-log
 .venv/Scripts/python.exe scripts/predict.py --model results/profit_aware/PSE-PSEI_profit_aware_2018-01-01_<END>.pt --days 5
 
-# Live demo: train both models on a chosen ticker and compare trade logs
+# Web app. "Investment simulator" page (default): enter an initial amount and
+# replay the saved walk-forward test results (newest results/*_daily.csv).
+# "Live training" page: train both models on a chosen ticker and compare trade logs.
 streamlit run webapp.py
 ```
 
@@ -176,7 +178,7 @@ argument and its default is listed in [docs/arguments.md](docs/arguments.md).
 ├── run_thesis.py             # Runs every thesis step (see "Thesis run")
 ├── main.py                   # Train + evaluate one symbol (--compare for both losses)
 ├── benchmark.py              # MSE vs profit-aware on the PSEi (or --stocks universe)
-├── webapp.py                 # Streamlit live demo
+├── webapp.py                 # Streamlit app: investment simulator + live demo
 ├── scripts/
 │   ├── train.py              # Train only, save the model
 │   ├── evaluate.py           # Evaluate a saved model on the test set
