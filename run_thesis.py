@@ -10,19 +10,22 @@ The study's primary series is the PSEi index (PSE:PSEI). Runs, in order:
   3. scripts/cost_comparison.py --walk-forward --folds 4
                                  with-cost vs without-cost comparison on the
                                  same folds
-  4. scripts/sop2_sweep.py       SOP 2: profit-aware benchmark retrained at
-                                 lambda 0, 0.3, 0.7, 1.0, 2.0 (CPU), compared
-                                 in results/sop2/
+  4. scripts/downside_compare.py --train
+                                 SOP 2: profit-aware vs profit-aware + downside-
+                                 risk penalty gamma*mean(max(0,-n_t)^2), gamma
+                                 chosen on validation only (CPU), written to
+                                 results/downside/
   5. main.py --compare           one worked example (PSE:PSEI, single 70/15/15
                                  split): loss/profit curves and a full trade log
 
 With --stocks, steps 1-3 instead run the PSEi constituents (29 stocks plus
 the index, single split; the cost comparison uses six of the stocks), as the
-study did before it was narrowed to the index; the SOP 2 sweep is index-only
-and is skipped.
+study did before it was narrowed to the index; the SOP 2 downside comparison is
+index-only and is skipped. The older lambda sweep (scripts/sop2_sweep.py,
+results/sop2/) is supplementary and no longer part of the run.
 
 Outputs land in results/ (see README.md, "Thesis run"). Each step uses the
-defaults: 50 epochs, loss lambda 0.7 (the SOP 2 sweep varies it), buy cost
+defaults: 50 epochs, loss lambda 0.7 (also in the downside comparison), buy cost
 0.296%, sell cost 0.396%.
 
 Usage:
@@ -46,7 +49,7 @@ STEPS = [
     ("Benchmark + comparison charts", ["benchmark.py", *WALK_FORWARD, "--charts"]),
     ("Significance test", ["scripts/significance.py"]),
     ("Cost comparison", ["scripts/cost_comparison.py", *WALK_FORWARD]),
-    ("SOP 2 lambda sweep", ["scripts/sop2_sweep.py"]),
+    ("SOP 2 downside-risk penalty (CPU)", ["scripts/downside_compare.py", "--train"]),
     ("Worked example (PSE:PSEI)", ["main.py", "--compare", "--trade-log", "--symbol", "PSE:PSEI"]),
 ]
 STOCK_STEPS = [
